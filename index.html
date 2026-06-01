@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MMTech — Engineering the Future</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="#" class="logo">MM<span>TECH</span></a>
+      <ul class="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#team">Team</a></li>
+        <li><a href="#contact" class="nav-cta">Get in touch</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#work">Work</a>
+      <a href="#team">Team</a>
+      <a href="#contact">Get in touch</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <canvas id="gridCanvas"></canvas>
+    <div class="hero-content">
+      <div class="hero-tag"><span class="dot"></span> EST. 2020 — GOTHENBURG, SE</div>
+      <h1 class="hero-title">
+        <span class="line" data-text="Engineering">Engineering</span>
+        <span class="line accent" data-text="the Future.">the Future.</span>
+      </h1>
+      <p class="hero-sub">
+        MMTech builds intelligent systems, scalable infrastructure,<br />
+        and bulletproof software for companies that won't settle for average.
+      </p>
+      <div class="hero-actions">
+        <a href="#services" class="btn-primary">Explore Services</a>
+        <a href="#work" class="btn-ghost">See Our Work →</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num" data-target="120">0</span><span class="stat-label">Projects Delivered</span></div>
+        <div class="stat"><span class="stat-num" data-target="40">0</span><span class="stat-label">Enterprise Clients</span></div>
+        <div class="stat"><span class="stat-num" data-target="99">0</span><span class="stat-label">% Uptime SLA</span></div>
+      </div>
+    </div>
+    <div class="hero-scroll-hint">SCROLL <span class="scroll-line"></span></div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker-wrap">
+    <div class="ticker">
+      <span>FULL-STACK DEVELOPMENT</span><span class="sep">✦</span>
+      <span>AI & MACHINE LEARNING</span><span class="sep">✦</span>
+      <span>CYBERSECURITY</span><span class="sep">✦</span>
+      <span>CLOUD ARCHITECTURE</span><span class="sep">✦</span>
+      <span>DEVOPS & CI/CD</span><span class="sep">✦</span>
+      <span>DATA ENGINEERING</span><span class="sep">✦</span>
+      <span>FULL-STACK DEVELOPMENT</span><span class="sep">✦</span>
+      <span>AI & MACHINE LEARNING</span><span class="sep">✦</span>
+      <span>CYBERSECURITY</span><span class="sep">✦</span>
+      <span>CLOUD ARCHITECTURE</span><span class="sep">✦</span>
+      <span>DEVOPS & CI/CD</span><span class="sep">✦</span>
+      <span>DATA ENGINEERING</span><span class="sep">✦</span>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section class="services" id="services">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">// 01 — SERVICES</span>
+        <h2>What We Build</h2>
+      </div>
+      <div class="services-grid">
+
+        <div class="service-card" data-index="01">
+          <div class="card-top">
+            <div class="card-icon">
+              <svg viewBox="0 0 40 40" fill="none"><rect x="4" y="8" width="32" height="24" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M12 16l4 4-4 4M20 24h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </div>
+            <span class="card-num">01</span>
+          </div>
+          <h3>Full-Stack Development</h3>
+          <p>From pixel-perfect frontends to distributed backends — we craft systems that scale. React, Next.js, Node, Go, PostgreSQL.</p>
+          <ul class="card-tags">
+            <li>React / Next.js</li><li>Node / Go</li><li>PostgreSQL</li><li>REST & GraphQL</li>
+          </ul>
+        </div>
+
+        <div class="service-card" data-index="02">
+          <div class="card-top">
+            <div class="card-icon">
+              <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="6" stroke="currentColor" stroke-width="1.5"/><path d="M20 4v4M20 32v4M4 20h4M32 20h4M8.34 8.34l2.83 2.83M28.83 28.83l2.83 2.83M8.34 31.66l2.83-2.83M28.83 11.17l2.83-2.83" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </div>
+            <span class="card-num">02</span>
+          </div>
+          <h3>AI & Machine Learning</h3>
+          <p>We design, train, and deploy intelligent models that solve real problems — from NLP pipelines to computer vision and predictive analytics.</p>
+          <ul class="card-tags">
+            <li>LLMs & RAG</li><li>Computer Vision</li><li>MLOps</li><li>Data Pipelines</li>
+          </ul>
+        </div>
+
+        <div class="service-card" data-index="03">
+          <div class="card-top">
+            <div class="card-icon">
+              <svg viewBox="0 0 40 40" fill="none"><path d="M20 4L6 10v10c0 8.28 5.92 16.02 14 18 8.08-1.98 14-9.72 14-18V10L20 4z" stroke="currentColor" stroke-width="1.5"/><path d="M14 20l4 4 8-8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <span class="card-num">03</span>
+          </div>
+          <h3>Cybersecurity</h3>
+          <p>Penetration testing, threat modelling, zero-trust architecture, and SIEM integration. Your data stays yours.</p>
+          <ul class="card-tags">
+            <li>Pen Testing</li><li>Zero Trust</li><li>SIEM / SOC</li><li>Compliance</li>
+          </ul>
+        </div>
+
+        <div class="service-card" data-index="04">
+          <div class="card-top">
+            <div class="card-icon">
+              <svg viewBox="0 0 40 40" fill="none"><path d="M8 28V16l12-8 12 8v12l-12 8-12-8z" stroke="currentColor" stroke-width="1.5"/><path d="M20 8v24M8 16l12 8 12-8" stroke="currentColor" stroke-width="1.5"/></svg>
+            </div>
+            <span class="card-num">04</span>
+          </div>
+          <h3>Cloud & DevOps</h3>
+          <p>Multi-cloud architecture, container orchestration, and CI/CD pipelines that ship code with confidence across AWS, GCP, and Azure.</p>
+          <ul class="card-tags">
+            <li>AWS / GCP / Azure</li><li>Kubernetes</li><li>Terraform</li><li>GitHub Actions</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="container about-inner">
+      <div class="about-left">
+        <span class="section-tag">// 02 — ABOUT</span>
+        <h2>We're not a factory.<br/>We're a <em>lab.</em></h2>
+        <p>MMTech was founded on a simple belief: technology should be purposeful. We're a tight team of engineers, architects, and researchers who care deeply about the craft — every line of code, every model, every pipeline.</p>
+        <p>Based in Gothenburg, working globally. We embed with your team, move fast, and build things that last.</p>
+        <a href="#contact" class="btn-primary">Work with us</a>
+      </div>
+      <div class="about-right">
+        <div class="about-grid">
+          <div class="about-block"><span class="block-num">5+</span><span class="block-label">Years of Operation</span></div>
+          <div class="about-block"><span class="block-num">18</span><span class="block-label">Engineers on Team</span></div>
+          <div class="about-block"><span class="block-num">3</span><span class="block-label">Continents Served</span></div>
+          <div class="about-block"><span class="block-num">∞</span><span class="block-label">Lines of Code Written</span></div>
+        </div>
+        <div class="terminal-box">
+          <div class="terminal-header"><span class="t-dot red"></span><span class="t-dot yellow"></span><span class="t-dot green"></span><span class="t-title">mmtech_core.sh</span></div>
+          <div class="terminal-body">
+            <p><span class="t-prompt">$</span> <span class="t-cmd">git clone mmtech/culture</span></p>
+            <p><span class="t-out">✓ Cloning values: ownership, clarity, speed</span></p>
+            <p><span class="t-prompt">$</span> <span class="t-cmd">npm run build:team</span></p>
+            <p><span class="t-out">✓ 18 engineers bundled successfully</span></p>
+            <p><span class="t-prompt">$</span> <span class="t-cmd">deploy --env=production</span></p>
+            <p><span class="t-out">✓ MMTech v5.2 live → 99.9% uptime</span></p>
+            <p><span class="t-prompt blink">$</span> <span class="t-cursor">_</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section class="work" id="work">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">// 03 — WORK</span>
+        <h2>Selected Projects</h2>
+      </div>
+      <div class="projects-list">
+
+        <div class="project-item">
+          <div class="project-num">01</div>
+          <div class="project-info">
+            <h3>Sentinel Platform</h3>
+            <p>Real-time threat detection system processing 2M+ events/sec for a Nordic financial institution.</p>
+          </div>
+          <div class="project-tags"><span>Cybersecurity</span><span>Go</span><span>Kafka</span></div>
+          <div class="project-arrow">→</div>
+        </div>
+
+        <div class="project-item">
+          <div class="project-num">02</div>
+          <div class="project-info">
+            <h3>NeuralOps AI Suite</h3>
+            <p>Predictive maintenance ML platform deployed across 12 manufacturing plants in Europe.</p>
+          </div>
+          <div class="project-tags"><span>AI/ML</span><span>PyTorch</span><span>AWS</span></div>
+          <div class="project-arrow">→</div>
+        </div>
+
+        <div class="project-item">
+          <div class="project-num">03</div>
+          <div class="project-info">
+            <h3>CloudShift Migration</h3>
+            <p>Zero-downtime migration of legacy monolith to microservices on Kubernetes for a SaaS company.</p>
+          </div>
+          <div class="project-tags"><span>DevOps</span><span>K8s</span><span>Terraform</span></div>
+          <div class="project-arrow">→</div>
+        </div>
+
+        <div class="project-item">
+          <div class="project-num">04</div>
+          <div class="project-info">
+            <h3>DataVault Analytics</h3>
+            <p>End-to-end data platform with real-time dashboards powering decisions for 300K daily active users.</p>
+          </div>
+          <div class="project-tags"><span>Data Eng.</span><span>Next.js</span><span>Snowflake</span></div>
+          <div class="project-arrow">→</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section class="team" id="team">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">// 04 — TEAM</span>
+        <h2>The People Behind It</h2>
+      </div>
+      <div class="team-grid">
+        <div class="team-card">
+          <div class="team-avatar" style="--hue:210">MK</div>
+          <h4>Marcus K.</h4>
+          <span class="team-role">Co-Founder & CTO</span>
+          <p>15 years in distributed systems. Previously at Spotify, Klarna.</p>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar" style="--hue:160">AL</div>
+          <h4>Anna L.</h4>
+          <span class="team-role">Head of AI</span>
+          <p>PhD in Machine Learning. Specialises in production-scale NLP.</p>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar" style="--hue:40">JR</div>
+          <h4>Jonas R.</h4>
+          <span class="team-role">Lead Security Engineer</span>
+          <p>OSCP certified. Runs red team ops and zero-trust architecture.</p>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar" style="--hue:280">SN</div>
+          <h4>Sofia N.</h4>
+          <span class="team-role">Cloud Architect</span>
+          <p>AWS & GCP certified. Designed infra serving 50M+ monthly requests.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="container contact-inner">
+      <div class="contact-left">
+        <span class="section-tag">// 05 — CONTACT</span>
+        <h2>Let's build something<br/><em>remarkable.</em></h2>
+        <p>Have a project in mind? We'd love to hear about it. Drop us a message and we'll get back within 24 hours.</p>
+        <div class="contact-details">
+          <div class="contact-item"><span class="ci-label">EMAIL</span><a href="mailto:hello@mmtech.se">hello@mmtech.se</a></div>
+          <div class="contact-item"><span class="ci-label">LOCATION</span><span>Gothenburg, Sweden</span></div>
+          <div class="contact-item"><span class="ci-label">AVAILABILITY</span><span class="available"><span class="dot-green"></span> Open to new projects</span></div>
+        </div>
+      </div>
+      <div class="contact-right">
+        <form class="contact-form" id="contactForm">
+          <div class="form-group">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" placeholder="John Smith" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="john@company.com" required />
+          </div>
+          <div class="form-group">
+            <label for="service">Service</label>
+            <select id="service">
+              <option value="">Select a service...</option>
+              <option>Full-Stack Development</option>
+              <option>AI & Machine Learning</option>
+              <option>Cybersecurity</option>
+              <option>Cloud & DevOps</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" rows="4" placeholder="Tell us about your project..."></textarea>
+          </div>
+          <button type="submit" class="btn-primary full-w">Send Message →</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <a href="#" class="logo">MM<span>TECH</span></a>
+        <p>Engineering the future,<br/>one system at a time.</p>
+      </div>
+      <div class="footer-links">
+        <div class="fl-col">
+          <span class="fl-title">Services</span>
+          <a href="#services">Full-Stack Dev</a>
+          <a href="#services">AI & ML</a>
+          <a href="#services">Cybersecurity</a>
+          <a href="#services">Cloud & DevOps</a>
+        </div>
+        <div class="fl-col">
+          <span class="fl-title">Company</span>
+          <a href="#about">About</a>
+          <a href="#work">Work</a>
+          <a href="#team">Team</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <div class="fl-col">
+          <span class="fl-title">Connect</span>
+          <a href="#">GitHub</a>
+          <a href="#">LinkedIn</a>
+          <a href="#">Twitter/X</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 MMTech AB. All rights reserved.</span>
+      <span>Gothenburg, Sweden</span>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
