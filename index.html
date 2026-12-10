@@ -22,7 +22,7 @@ a{color:var(--g);text-decoration:none}a:hover{color:#7BF0AE}
 :focus-visible{outline:2px solid var(--g);outline-offset:3px}
 .card{background:var(--s1);border:1px solid var(--ln);border-radius:20px}
 .mut{color:var(--mut)}.k{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--g)}
-.sec{padding:clamp(56px,8vw,104px) 0}
+.sec{padding-top:clamp(56px,8vw,104px);padding-bottom:clamp(56px,8vw,104px)}
 .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -80,6 +80,10 @@ a{color:var(--g);text-decoration:none}a:hover{color:#7BF0AE}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:20px}
 .steps div{border-top:2px solid var(--ln2);padding-top:18px}.steps div:first-child{border-color:var(--g)}
 .steps h3{font-size:19px;margin-bottom:8px}
+.duo{display:flex;flex-wrap:wrap;gap:clamp(32px,4vw,56px);padding-bottom:clamp(56px,8vw,104px);align-items:flex-start}
+.duo-l{flex:1 1 360px;max-width:440px}.duo-r{flex:2 1 520px}
+.duo-r .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:600px){.duo-l{max-width:none}.duo-r .steps{grid-template-columns:minmax(0,1fr)}}
 .cta{background:var(--g);color:var(--gd);border-radius:28px;padding:clamp(36px,5vw,60px);display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
 .cta h2{font-size:clamp(32px,4vw,48px)}.cta .bo{border-color:var(--gd);color:var(--gd)}
 .cta .dk{background:var(--gd);color:var(--ink)}
@@ -124,17 +128,18 @@ a{color:var(--g);text-decoration:none}a:hover{color:#7BF0AE}
       <div class="grid" id="svcGrid"></div>
     </div>
 
-    <div style="padding-bottom:clamp(56px,8vw,104px)">
+    <div class="duo">
+    <div class="duo-l">
       <div class="sh"><h2>Why we're different</h2></div>
       <div class="cmp">
-        <div class="card"><div class="k" style="color:var(--dim)">Other agencies</div><ul id="cmpO" class="mut" style="margin-top:12px"></ul></div>
         <div class="card" style="border-color:var(--g)"><div class="k">MM Tech Solutions</div><ul id="cmpM" style="margin-top:12px"></ul></div>
       </div>
     </div>
 
-    <div style="padding-bottom:clamp(56px,8vw,104px)">
+    <div class="duo-r">
       <div class="sh"><h2>Combine creativity with strategy</h2><p class="mut">Every step aims for clarity, impact and results.</p></div>
       <div class="steps" id="steps"></div>
+    </div>
     </div>
   </div>
 </section>
@@ -457,7 +462,6 @@ const FAQ=[['What if I only need one specific service?','You don\'t need a full 
 const ini=n=>n.split(' ').filter(w=>w.length>2||w==='Ali').slice(0,2).map(w=>w[0]).join('');
 const svcCard=s=>`<a class="card svc" href="#service-${s.id}"><span class="k">${s.n}</span><h3>${s.t}</h3><p class="mut" style="margin:0;font-size:15px">${s.s}</p></a>`;
 $('svcGrid').innerHTML=$('svcGrid2').innerHTML=S.map(svcCard).join('');
-$('cmpO').innerHTML=OTH.map(x=>`<li><span aria-hidden="true" style="color:var(--dim)">×</span>${x}</li>`).join('');
 $('cmpM').innerHTML=MM.map(x=>`<li><span style="color:var(--g)" aria-hidden="true">✓</span>${x}</li>`).join('');
 $('steps').innerHTML=STEPS.map(s=>`<div><h3>${s[0]}</h3><p class="mut" style="margin:0;font-size:15px">${s[1]}</p></div>`).join('');
 $('team').innerHTML=TEAM.map(t=>`<article><figure>${t.img?`<img src="${t.img}" alt="${t.n}" width="800" height="1000" loading="lazy">`:`<div class="ph0">${ini(t.n)}</div>`}</figure><div class="tx"><b>${t.n}</b><span class="k">${t.r}</span>${t.d?`<p>${t.d}</p>`:''}</div></article>`).join('')
