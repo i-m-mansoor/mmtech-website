@@ -1,408 +1,566 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MM Tech Solutions — Smart IT, AI & Creative Solutions</title>
-  <link rel="stylesheet" href="css/style.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MM Tech Solutions</title>
+<link rel="icon" type="image/png" href="assets/mm-monogram.png">
+<meta name="claude:search" content="A working demo website for MM Tech Solutions, a software, AI and creative agency. Visitors browse services, case studies, the team and FAQs, try a project timeline estimator and fill in a contact form. Dark premium agency site with green accents, like a modern studio homepage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE confident studio · IDEA a control room for serious builds · PICTURE live service switcher panel · COLOUR near-black, one green · TYPE Space Grotesk + Inter · LAYOUT hash-routed pages, 1240px */
+:root{color-scheme:dark;--bg:#0B0F14;--s1:#111821;--s2:#16202B;--ln:#1F2A36;--ln2:#2E3D4C;--ink:#EEF2F5;--mut:#A9B4BF;--dim:#9AA6B2;--g:#3DDC84;--gd:#07140C}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.d{font-family:'Space Grotesk',sans-serif;letter-spacing:-.02em;line-height:1.05;text-wrap:balance;margin:0}
+a{color:var(--g);text-decoration:none}a:hover{color:#7BF0AE}
+.w{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;border-radius:999px;font-weight:600;border:1px solid transparent;cursor:pointer;font:600 15px Inter,sans-serif}
+.bp{background:var(--g);color:var(--gd)}.bp:hover{background:#7BF0AE;color:var(--gd)}
+.bo{border-color:var(--ln2);color:var(--ink);background:transparent}.bo:hover{border-color:var(--g);color:var(--ink)}
+:focus-visible{outline:2px solid var(--g);outline-offset:3px}
+.card{background:var(--s1);border:1px solid var(--ln);border-radius:20px}
+.mut{color:var(--mut)}.k{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--g)}
+.sec{padding:clamp(56px,8vw,104px) 0}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
 
-  <!-- NAV -->
-  <nav id="navbar">
-    <div class="nav-inner">
-      <a href="#" class="logo">MM TECH<span> SOLUTIONS</span></a>
-      <ul class="nav-links">
-        <li><a href="#services">Services</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#founders">Founders</a></li>
-        <li><a href="#industries">Industries</a></li>
-        <li><a href="#contact" class="nav-cta">Get in touch</a></li>
-      </ul>
-      <button class="hamburger" id="hamburger" aria-label="Open menu">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-    <div class="mobile-menu" id="mobileMenu">
-      <a href="#services">Services</a>
-      <a href="#about">About</a>
-      <a href="#founders">Founders</a>
-      <a href="#industries">Industries</a>
-      <a href="#contact">Get in touch</a>
-    </div>
-  </nav>
+<style>
+.nav{position:sticky;top:0;z-index:20;background:rgba(11,15,20,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
+.nav .w{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
+.logo{font:700 17px 'Space Grotesk',sans-serif;color:var(--ink);letter-spacing:.04em;display:flex;align-items:center;gap:4px}
+.logo .em{height:52px;width:auto;display:block}.logo .tx{height:36px;width:auto;display:block}@media(max-width:420px){.logo .em{height:40px;width:auto}.logo .tx{height:26px}}
+.links{display:flex;gap:4px}
+.links a{color:#C5CED6;padding:10px 14px;border-radius:999px;font-size:15px}
+.links a.on{color:var(--ink);background:var(--s2)}
+.mb{display:none;background:none;border:1px solid var(--ln2);color:var(--ink);border-radius:10px;width:44px;height:44px;cursor:pointer}
+@media(max-width:900px){.links{display:none;position:absolute;top:72px;left:0;right:0;flex-direction:column;background:var(--bg);border-bottom:1px solid var(--ln);padding:12px 16px}.links.open{display:flex}.mb{display:block}.nav .bp{display:none}}
+</style>
+<header class="nav">
+  <div class="w">
+    <a class="logo" href="#home" aria-label="MM Tech Solutions home"><img class="em" src="assets/mm-monogram.png" alt="" width="54" height="52"><img class="tx" src="assets/mm-text.png" alt="MM Tech Solutions, Technology Solutions &amp; Innovation" width="290" height="39"></a>
+    <nav class="links" id="links" aria-label="Main">
+      <a href="#home">Home</a><a href="#services">Services</a><a href="#work">Work</a><a href="#about">About</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+    </nav>
+    <a class="btn bp" href="#estimate">Start a project</a>
+    <button class="mb" id="mb" aria-label="Open menu" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
 
-  <!-- HERO -->
-  <section class="hero" id="home">
-    <canvas id="gridCanvas"></canvas>
-    <div class="hero-content">
-      <div class="hero-tag"><span class="dot"></span> BRIDGING INNOVATION AND ARTISTRY</div>
-      <h1 class="hero-title">
-        <span class="line">Smart IT, AI &</span>
-        <span class="line accent">Creative Solutions.</span>
-      </h1>
-      <p class="hero-sub">
-        MM Tech Solutions delivers intelligent, scalable, and future-ready<br />
-        technology for businesses across multiple industries.
-      </p>
-      <div class="hero-actions">
-        <a href="#services" class="btn-primary">Explore Services</a>
-        <a href="#about" class="btn-ghost">Our Story →</a>
+<main id="app">
+
+<!-- HOME -->
+<style>
+.hero{display:flex;flex-wrap:wrap;gap:48px;align-items:center;padding:clamp(48px,7vw,88px) 0}
+.hero>div{flex:1 1 440px}
+.pill{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;font-size:13px;color:var(--dim)}
+.pill b{width:8px;height:8px;border-radius:50%;background:var(--g)}
+.hero h1{font-size:clamp(42px,6vw,68px);margin:22px 0 18px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.tab{min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--ln2);background:none;color:#C5CED6;font:500 14px Inter,sans-serif;cursor:pointer}
+.tab[aria-selected=true]{background:var(--g);border-color:var(--g);color:var(--gd)}
+.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:20px}
+.chips span{background:var(--bg);border:1px solid var(--ln);border-radius:12px;padding:12px;font-size:14px;color:#C5CED6}
+.proof{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:1px;background:var(--ln);border:1px solid var(--ln);border-radius:20px;overflow:hidden}
+.proof div{background:#0E141B;padding:26px}.proof b{display:block;font:700 clamp(30px,3.4vw,40px) 'Space Grotesk',sans-serif;color:var(--g)}
+.proof span{font-size:14px;color:var(--dim)}
+.sh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;margin-bottom:36px}
+.sh h2{font-size:clamp(32px,4vw,44px)}.sh p{max-width:440px;margin:0}
+.svc{display:block;padding:28px;color:var(--ink);transition:border-color .2s,transform .2s}
+.svc:hover{border-color:var(--g);color:var(--ink);transform:translateY(-3px)}
+.svc h3{font-size:22px;margin:36px 0 8px}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:16px}
+.cmp ul{list-style:none;margin:0;padding:0}.cmp li{padding:14px 0;border-top:1px solid var(--ln);display:flex;gap:12px}
+.cmp .card{padding:28px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:20px}
+.steps div{border-top:2px solid var(--ln2);padding-top:18px}.steps div:first-child{border-color:var(--g)}
+.steps h3{font-size:19px;margin-bottom:8px}
+.cta{background:var(--g);color:var(--gd);border-radius:28px;padding:clamp(36px,5vw,60px);display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+.cta h2{font-size:clamp(32px,4vw,48px)}.cta .bo{border-color:var(--gd);color:var(--gd)}
+.cta .dk{background:var(--gd);color:var(--ink)}
+</style>
+<section data-view="home">
+  <div class="w">
+    <div class="hero">
+      <div>
+        <span class="pill"><b></b>Software · AI · Creative</span>
+        <h1>Technology that works.<br><span style="color:var(--g)">Design that stands out.</span></h1>
+        <p class="mut" style="font-size:19px;max-width:540px;margin:0 0 30px">Smart IT, AI and creative solutions for modern industries, with technical depth and creative innovation in one team.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn bp" href="#estimate">Estimate my project</a><a class="btn bo" href="#work">See our work</a></div>
       </div>
-      <div class="hero-stats">
-        <div class="stat"><span class="stat-num" data-target="25">0</span><span class="stat-label">+ Years Combined Creative Exp.</span></div>
-        <div class="stat"><span class="stat-num" data-target="14">0</span><span class="stat-label">+ Years Tech Expertise</span></div>
-        <div class="stat"><span class="stat-num" data-target="6">0</span><span class="stat-label">Core Service Areas</span></div>
+      <div class="card" style="padding:26px">
+        <div class="tabs" role="tablist" id="tabs"></div>
+        <div class="k" id="tk"></div>
+        <h3 id="tt" style="font-size:28px;margin:10px 0 12px"></h3>
+        <p class="mut" id="tb" style="margin:0"></p>
+        <div class="chips" id="tc"></div>
+        <a id="tl" style="display:inline-block;margin-top:18px;font-weight:600">Explore this service →</a>
       </div>
     </div>
-    <div class="hero-scroll-hint">SCROLL <span class="scroll-line"></span></div>
-  </section>
+    <div class="proof">
+      <div><b>99.99%</b><span>Uptime · Punjab Health Connect</span></div>
+      <div><b>3.2x</b><span>Return on ad spend · Stratis Brand Velocity</span></div>
+      <div><b>-45%</b><span>Support tickets · CognitiveFlow AI</span></div>
+      <div><b>1.5M+</b><span>Campaign reach · LSFD Showcase</span></div>
+    </div>
 
-  <!-- TICKER -->
-  <div class="ticker-wrap">
-    <div class="ticker">
-      <span>SOFTWARE DEVELOPMENT</span><span class="sep">✦</span>
-      <span>AI & AUTOMATION</span><span class="sep">✦</span>
-      <span>DIGITAL MARKETING</span><span class="sep">✦</span>
-      <span>GRAPHIC & CREATIVE DESIGN</span><span class="sep">✦</span>
-      <span>IT CONSULTANCY</span><span class="sep">✦</span>
-      <span>BRAND GROWTH</span><span class="sep">✦</span>
-      <span>SOFTWARE DEVELOPMENT</span><span class="sep">✦</span>
-      <span>AI & AUTOMATION</span><span class="sep">✦</span>
-      <span>DIGITAL MARKETING</span><span class="sep">✦</span>
-      <span>GRAPHIC & CREATIVE DESIGN</span><span class="sep">✦</span>
-      <span>IT CONSULTANCY</span><span class="sep">✦</span>
-      <span>BRAND GROWTH</span><span class="sep">✦</span>
+    <a class="card ph" href="#case-new-project" style="display:flex;flex-wrap:wrap;gap:28px;align-items:center;padding:28px;margin-top:56px;color:var(--ink)">
+      <div class="slot" style="flex:1 1 320px;aspect-ratio:16/9">Project hero image</div>
+      <div style="flex:1 1 360px">
+        <div class="k">Latest project <span class="new">New</span></div>
+        <h2 style="font-size:clamp(28px,3.4vw,40px);margin:12px 0 10px">Your new project</h2>
+        <p class="mut" style="margin:0 0 16px">Add a two-line summary: who the client is, what they needed and what you delivered.</p>
+        <span style="color:var(--g);font-weight:600">Read the case study →</span>
+      </div>
+    </a>
+
+    <div class="sec">
+      <div class="sh"><h2>Six services. One team.</h2><p class="mut">Software engineering, artistic design and strategic marketing, blended to deliver scalable, reliable, commercially valuable work.</p></div>
+      <div class="grid" id="svcGrid"></div>
+    </div>
+
+    <div style="padding-bottom:clamp(56px,8vw,104px)">
+      <div class="sh"><h2>Why we're different</h2></div>
+      <div class="cmp">
+        <div class="card"><div class="k" style="color:var(--dim)">Other agencies</div><ul id="cmpO" class="mut" style="margin-top:12px"></ul></div>
+        <div class="card" style="border-color:var(--g)"><div class="k">MM Tech Solutions</div><ul id="cmpM" style="margin-top:12px"></ul></div>
+      </div>
+    </div>
+
+    <div style="padding-bottom:clamp(56px,8vw,104px)">
+      <div class="sh"><h2>Combine creativity with strategy</h2><p class="mut">Every step aims for clarity, impact and results.</p></div>
+      <div class="steps" id="steps"></div>
     </div>
   </div>
+</section>
 
-  <!-- SERVICES -->
-  <section class="services" id="services">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag">// 01 — SERVICES</span>
-        <h2>What We Deliver</h2>
+<!-- SERVICES -->
+<section data-view="services" hidden>
+  <div class="w sec">
+    <div class="sh"><h1 style="font-size:clamp(40px,5vw,60px)">Services</h1><p class="mut">Pick one service or bring us the whole product. Click any service for details.</p></div>
+    <div class="grid" id="svcGrid2"></div>
+  </div>
+</section>
+
+<!-- SERVICE DETAIL -->
+<style>
+.det{display:flex;flex-wrap:wrap;gap:48px}.det>div{flex:1 1 420px}
+.inc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px;margin-top:24px}
+.inc div{background:var(--s1);border:1px solid var(--ln);border-radius:14px;padding:18px;display:flex;gap:10px;align-items:center}
+.back{display:inline-flex;min-height:44px;align-items:center;margin-bottom:24px;font-weight:600}
+</style>
+<section data-view="service" hidden>
+  <div class="w sec">
+    <a class="back" href="#services">← All services</a>
+    <div class="det">
+      <div><div class="k" id="sdN"></div><h1 id="sdT" style="font-size:clamp(38px,5vw,60px);margin:14px 0 18px"></h1><p class="mut" id="sdB" style="font-size:18px"></p>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px"><a class="btn bp" id="sdE" href="#estimate">Estimate this project</a><a class="btn bo" href="#contact">Talk to us</a></div></div>
+      <div><div class="k" style="color:var(--dim)">What's included</div><div class="inc" id="sdI"></div>
+        <div id="sdW" style="margin-top:28px"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<style>
+.flt{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.case{display:flex;flex-direction:column;gap:14px;padding:28px;color:var(--ink);transition:border-color .2s}
+.case:hover{border-color:var(--g);color:var(--ink)}.case h3{font-size:26px}
+.ms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:auto;padding-top:16px;border-top:1px solid var(--ln)}
+.ms b{display:block;font:700 22px 'Space Grotesk',sans-serif;color:var(--g);white-space:nowrap}.ms span{font-size:13px;color:var(--dim);line-height:1.35;display:block}
+</style>
+<style>
+.wt{display:flex;flex-wrap:wrap;gap:4px;background:var(--s1);border:1px solid var(--ln);border-radius:999px;padding:5px;width:max-content;max-width:100%;margin-bottom:14px}
+.wt a{min-height:44px;display:inline-flex;align-items:center;gap:8px;padding:8px 20px;border-radius:999px;color:#C5CED6;font-weight:500}
+.wt a[aria-current=page]{background:var(--g);color:var(--gd)}
+.wt small{font-size:12px;background:var(--s2);color:var(--dim);border-radius:999px;padding:1px 8px}
+.wt a[aria-current=page] small{background:rgba(7,20,12,.15);color:var(--gd)}
+.note{font-size:13px;color:var(--dim);margin:0 0 28px}
+.ph{border:1.5px dashed var(--ln2)!important;background:#0D1319!important}
+.slot{border:1.5px dashed var(--ln2);border-radius:14px;background:#0D1319;color:var(--dim);display:grid;place-items:center;text-align:center;font-size:14px;padding:12px}
+.new{display:inline-block;background:var(--g);color:var(--gd);font:600 12px Inter,sans-serif;border-radius:999px;padding:3px 10px;margin-left:8px;letter-spacing:0;text-transform:none;vertical-align:middle}
+.gal{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr))}
+.gi{background:none;border:0;padding:0;text-align:left;color:var(--ink);cursor:pointer;font:inherit}
+.gi .slot{aspect-ratio:4/3;transition:border-color .2s}.gi:hover .slot{border-color:var(--g)}
+.gi b{display:block;margin-top:10px}.gi span{font-size:13px;color:var(--dim)}
+.trk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:24px 0}
+.trk div{border-top:4px solid var(--ln2);padding-top:10px;font-size:14px;color:var(--dim)}
+.trk .dn{border-color:var(--g);color:var(--ink)}.trk .cu{border-color:#7BF0AE;color:var(--ink)}
+.trk b{display:block;font-size:15px}
+.tpl{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
+.tpl>div{padding:22px}.tpl h3{font-size:18px;margin-bottom:6px}
+</style>
+<section data-view="work" hidden>
+  <div class="w sec">
+    <div class="sh"><h1 style="font-size:clamp(40px,5vw,60px)">Our work</h1><p class="mut">Finished case studies, design projects and work in progress.</p></div>
+    <nav class="wt" aria-label="Work sections">
+      <a href="#work" data-wt="cases">Case studies <small id="nC"></small></a>
+      <a href="#work-gallery" data-wt="gallery">Design gallery <small id="nG"></small></a>
+      <a href="#work-progress" data-wt="progress">In progress <small>1</small></a>
+    </nav>
+    <p class="note">Demo: dashed boxes are empty slots waiting for your content.</p>
+
+    <div data-wp="cases">
+      <div class="flt" id="flt" role="group" aria-label="Filter projects"></div>
+      <div class="grid" id="caseGrid"></div>
+    </div>
+
+    <div data-wp="gallery" hidden>
+      <div class="flt" id="gflt" role="group" aria-label="Filter designs"></div>
+      <div class="gal" id="galGrid"></div>
+    </div>
+
+    <div data-wp="progress" hidden>
+      <article class="card ph" style="padding:clamp(24px,4vw,44px)">
+        <div class="k">In progress · Study complete</div>
+        <h2 style="font-size:clamp(30px,4vw,44px);margin:12px 0 10px">Your ongoing project</h2>
+        <p class="mut" style="margin:0;max-width:680px">Add a one-line summary: who it is for and what it will change.</p>
+        <div class="trk" aria-label="Project stage">
+          <div class="dn"><b>Research</b>Done</div>
+          <div class="cu"><b>Design</b>Current stage</div>
+          <div><b>Build</b>Next</div>
+          <div><b>Launch</b>Planned</div>
+        </div>
+        <div class="tpl">
+          <div class="card"><h3>The problem</h3><p class="mut" style="margin:0;font-size:15px">Add what the client is struggling with today.</p></div>
+          <div class="card"><h3>What the study found</h3><p class="mut" style="margin:0;font-size:15px">Add 2 to 3 key findings from your research.</p></div>
+          <div class="card"><h3>The plan</h3><p class="mut" style="margin:0;font-size:15px">Add the approach, scope and target launch.</p></div>
+        </div>
+        <div class="gal" style="margin-top:14px">
+          <div class="slot" style="aspect-ratio:16/10">Research or sketch image</div>
+          <div class="slot" style="aspect-ratio:16/10">Early design image</div>
+        </div>
+        <p style="margin:24px 0 0;font-size:15px"><span style="color:var(--g)">Results coming soon.</span> <span class="mut">When the project launches, this moves to Case studies with real numbers.</span></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CASE DETAIL -->
+<section data-view="case" hidden>
+  <div class="w sec">
+    <a class="back" href="#work">← All work</a>
+    <div class="k" id="cdC"></div>
+    <h1 id="cdT" style="font-size:clamp(40px,6vw,72px);margin:14px 0 22px"></h1>
+    <p class="mut" id="cdB" style="font-size:19px;max-width:760px"></p>
+    <div class="proof" id="cdM" style="margin:36px 0"></div>
+    <div id="cdX" style="margin-bottom:36px"></div>
+    <div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn bp" href="#estimate">Start a similar project</a><a class="btn bo" id="cdN">Next case study →</a></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<style>
+.fnd{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:16px}
+.fnd .card{padding:24px;display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+.fnd .pic{flex:0 0 168px;width:168px;aspect-ratio:4/5;border-radius:16px;object-fit:cover;background:var(--s2)}
+.fnd .pic.av{height:auto;font-size:36px}
+.fnd .bio{flex:1 1 240px}
+.fnd dl{margin:14px 0 0;display:grid;gap:10px}.fnd dt{font-size:13px;color:var(--dim)}.fnd dd{margin:2px 0 0;font-size:15px}
+.av{flex:none;width:72px;height:72px;border-radius:18px;background:var(--s2);display:grid;place-items:center;font:700 22px 'Space Grotesk',sans-serif;color:var(--g)}
+.tm{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px}
+.tm{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:20px!important}
+@media(max-width:1000px){.tm{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:560px){.tm{grid-template-columns:minmax(0,1fr)!important}}
+.tm article{display:flex;flex-direction:column;gap:18px}
+.tm figure{margin:0;border-radius:22px;overflow:hidden;background:var(--s2);border:1px solid var(--ln)}
+.tm img,.tm .ph0{width:100%;height:auto;aspect-ratio:4/5;object-fit:contain;display:block;transition:transform .5s}
+.tm article:hover img{transform:scale(1.03)}
+.tm .ph0{display:grid;place-items:center;font:700 56px 'Space Grotesk',sans-serif;color:var(--g)}
+.tm .tx{padding:0 4px}.tm b{display:block;font:600 19px 'Space Grotesk',sans-serif;letter-spacing:-.01em}.tm .k{display:block;margin-top:6px;letter-spacing:.06em}
+.tm p{margin:10px 0 0;font-size:14px;color:var(--mut);line-height:1.6}
+.tal{background:#1C2128;border:1px solid var(--ln);border-radius:22px;padding:32px 28px;display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+.tal i{display:block;width:13px;height:13px;background:var(--g);margin-bottom:26px}
+.tal h3{font:700 clamp(28px,2.4vw,36px)/1.2 'Space Grotesk',sans-serif;text-transform:uppercase;letter-spacing:-.01em}
+.tal p{margin:16px 0 0;color:#C5CED6;font-size:15px}
+.apl{display:flex;align-items:stretch;border:1px solid #3A4552;border-radius:6px;overflow:hidden;min-height:54px;color:var(--ink);font-weight:600}
+.apl span{width:52px;background:var(--g)}.apl em{flex:1;display:grid;place-items:center;font-style:normal;background:#252B33}
+.apl:hover{color:var(--ink);border-color:var(--g)}
+</style>
+<section data-view="about" hidden>
+  <div class="w sec">
+    <div class="sh"><h1 style="font-size:clamp(40px,5vw,60px)">About us</h1><p class="mut">A modern technology and digital innovation company. Every project starts with a deep understanding of your goals.</p></div>
+    <div class="proof" style="margin-bottom:56px">
+      <div><b>25+</b><span>Years of creative &amp; design leadership</span></div>
+      <div><b>14+</b><span>Years of enterprise software architecture</span></div>
+      <div><b>5</b><span>Featured case studies</span></div>
+      <div><b>6</b><span>Service lines under one roof</span></div>
+    </div>
+    <h2 style="font-size:32px;margin-bottom:24px">Founders</h2>
+    <div class="fnd">
+      <div class="card"><img class="pic" src="assets/team-muzammil.jpg" alt="Muzammil Hameed Qureshi" width="168" height="210" loading="lazy"><div class="bio"><h3 style="font-size:22px">Muzammil Hameed Qureshi</h3><div class="k" style="margin:6px 0 10px">Co-Founder | Creative Director</div><p class="mut" style="margin:0">Creative Director &amp; Brand Strategist (25+ years experience).</p><dl><div><dt>Education</dt><dd>Master's in Art Education (BNU SVAD), BA (Hons.) Graphic Arts (NCA Lahore).</dd></div><div><dt>Leadership</dt><dd>Design Director at Shaposh Industry, Dean of Lahore School of Fashion Design (LSFD) for 20+ years, Chief Editor of Vogue Asia.</dd></div></dl></div></div>
+      <div class="card"><img class="pic" src="assets/team-mansoor.jpg" alt="Mansoor Afzal" width="168" height="210" loading="lazy"><div class="bio"><h3 style="font-size:22px">Mansoor Afzal</h3><div class="k" style="margin:6px 0 10px">Co-Founder | Technology Lead</div><p class="mut" style="margin:0">Senior Software Engineer &amp; Architect (14+ years experience).</p><dl><div><dt>Education</dt><dd>Master's in Informatics (Specialization in Information Engineering &amp; Management)</dd></div><div><dt>Technical</dt><dd>Java, Spring Boot, Microservices, Cloud &amp; DevOps, AWS, Kafka, Generative AI.</dd></div><div><dt>Experience</dt><dd>Led retail, telecom, and automation platforms across Sweden and Middle East markets.</dd></div></dl></div></div>
+    </div>
+    <h2 style="font-size:32px;margin:56px 0 24px">The team</h2>
+    <div class="tm" id="team"></div>
+
+  </div>
+</section>
+
+<!-- FAQ -->
+<style>
+.faq{max-width:860px}
+.faq details{border-top:1px solid var(--ln)}.faq details:last-child{border-bottom:1px solid var(--ln)}
+.faq summary{list-style:none;cursor:pointer;min-height:64px;display:flex;justify-content:space-between;align-items:center;gap:16px;font:600 20px 'Space Grotesk',sans-serif;padding:16px 0}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';color:var(--g);font-size:26px}.faq details[open] summary::after{content:'−'}
+.faq p{margin:0 0 22px;color:var(--mut);max-width:700px}
+</style>
+<section data-view="faq" hidden>
+  <div class="w sec">
+    <div class="sh"><h1 style="font-size:clamp(40px,5vw,60px)">Questions</h1></div>
+    <div class="faq" id="faqL"></div>
+  </div>
+</section>
+
+<!-- ESTIMATE -->
+<style>
+.est{display:flex;flex-wrap:wrap;gap:24px}.est>div{flex:1 1 420px}
+.opt{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 26px}
+.opt button{min-height:48px;padding:10px 18px;border-radius:999px;border:1px solid var(--ln2);background:none;color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
+.opt button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:var(--gd)}
+.res{background:var(--s1);border:1px solid var(--g);border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:12px}
+.res .big{font:700 clamp(38px,5vw,56px) 'Space Grotesk',sans-serif;color:var(--g);line-height:1}
+</style>
+<section data-view="estimate" hidden>
+  <div class="w sec">
+    <div class="sh"><h1 style="font-size:clamp(40px,5vw,60px)">Estimate your project</h1><p class="mut">Answer two questions. We'll show a typical timeline and turn it into a brief for our team.</p></div>
+    <div class="est">
+      <div>
+        <div style="font-weight:600">1. What do you need?</div><div class="opt" id="eS"></div>
+        <div style="font-weight:600">2. What are you making?</div><div class="opt" id="eT"></div>
       </div>
-      <div class="services-grid">
-
-        <div class="service-card">
-          <div class="card-top">
-            <div class="card-icon">
-              <svg viewBox="0 0 40 40" fill="none"><rect x="4" y="8" width="32" height="24" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M12 16l4 4-4 4M20 24h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-            </div>
-            <span class="card-num">01</span>
-          </div>
-          <h3>Software Development</h3>
-          <p>Custom enterprise web apps, mobile solutions, ERP/CRM platforms, e-commerce systems, API integrations and cloud-based applications.</p>
-          <ul class="card-tags">
-            <li>Web & Mobile Apps</li><li>ERP / CRM</li><li>E-commerce</li><li>Cloud Apps</li>
-          </ul>
-        </div>
-
-        <div class="service-card">
-          <div class="card-top">
-            <div class="card-icon">
-              <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="6" stroke="currentColor" stroke-width="1.5"/><path d="M20 4v4M20 32v4M4 20h4M32 20h4M8.34 8.34l2.83 2.83M28.83 28.83l2.83 2.83M8.34 31.66l2.83-2.83M28.83 11.17l2.83-2.83" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-            </div>
-            <span class="card-num">02</span>
-          </div>
-          <h3>AI & Automation Solutions</h3>
-          <p>Generative AI integration, chatbots, process automation, ML systems, smart analytics and intelligent workflow automation tailored to your business.</p>
-          <ul class="card-tags">
-            <li>Generative AI</li><li>Chatbots</li><li>ML Integration</li><li>Automation</li>
-          </ul>
-        </div>
-
-        <div class="service-card">
-          <div class="card-top">
-            <div class="card-icon">
-              <svg viewBox="0 0 40 40" fill="none"><path d="M8 28V16l12-8 12 8v12l-12 8-12-8z" stroke="currentColor" stroke-width="1.5"/><path d="M20 8v24M8 16l12 8 12-8" stroke="currentColor" stroke-width="1.5"/></svg>
-            </div>
-            <span class="card-num">03</span>
-          </div>
-          <h3>Digital & Social Media Marketing</h3>
-          <p>Full-spectrum digital marketing — social media management, SEO, online advertising, content strategy, and brand promotion across all channels.</p>
-          <ul class="card-tags">
-            <li>Social Media</li><li>SEO & Ads</li><li>Content Strategy</li><li>Brand Promotion</li>
-          </ul>
-        </div>
-
-        <div class="service-card">
-          <div class="card-top">
-            <div class="card-icon">
-              <svg viewBox="0 0 40 40" fill="none"><rect x="6" y="6" width="28" height="28" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M14 20h12M20 14v12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-            </div>
-            <span class="card-num">04</span>
-          </div>
-          <h3>Graphic & Creative Design</h3>
-          <p>Brand identity, logo design, UI/UX, print & digital media, packaging, and visual campaigns that make your business stand out.</p>
-          <ul class="card-tags">
-            <li>Brand Identity</li><li>Logo Design</li><li>UI/UX</li><li>Visual Campaigns</li>
-          </ul>
-        </div>
-
-        <div class="service-card">
-          <div class="card-top">
-            <div class="card-icon">
-              <svg viewBox="0 0 40 40" fill="none"><path d="M20 4L6 10v10c0 8.28 5.92 16.02 14 18 8.08-1.98 14-9.72 14-18V10L20 4z" stroke="currentColor" stroke-width="1.5"/><path d="M14 20l4 4 8-8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </div>
-            <span class="card-num">05</span>
-          </div>
-          <h3>IT Consultancy & Technology</h3>
-          <p>Digital transformation consulting, cloud & infrastructure, data management, network solutions, software architecture and business technology strategy.</p>
-          <ul class="card-tags">
-            <li>Digital Transformation</li><li>Cloud & Infra</li><li>Architecture</li><li>Data Management</li>
-          </ul>
-        </div>
-
-        <div class="service-card">
-          <div class="card-top">
-            <div class="card-icon">
-              <svg viewBox="0 0 40 40" fill="none"><path d="M10 30c0-6 4-10 10-10s10 4 10 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="20" cy="14" r="5" stroke="currentColor" stroke-width="1.5"/></svg>
-            </div>
-            <span class="card-num">06</span>
-          </div>
-          <h3>Creative & Industry Solutions</h3>
-          <p>Digital art, creative media, fashion & textile design support, multimedia content, product presentation and branded creative solutions across industries.</p>
-          <ul class="card-tags">
-            <li>Digital Art</li><li>Fashion & Textile</li><li>Multimedia</li><li>Product Presentation</li>
-          </ul>
-        </div>
-
+      <div class="res" aria-live="polite">
+        <div class="mut" style="font-size:14px">Typical timeline</div>
+        <div class="big" id="eTime"></div>
+        <p class="mut" id="eNote" style="margin:0"></p>
+        <div style="font-size:14px;color:var(--dim);margin-top:8px">Your brief</div>
+        <p id="eBrief" style="margin:0;background:var(--bg);border:1px solid var(--ln);border-radius:12px;padding:14px;font-size:15px"></p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:6px"><a class="btn bp" href="#contact" id="eSend">Send this brief</a><button class="btn bo" id="eCopy" type="button">Copy brief</button></div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ABOUT -->
-  <section class="about" id="about">
-    <div class="container about-inner">
-      <div class="about-left">
-        <span class="section-tag">// 02 — ABOUT US</span>
-        <h2>Where Technology<br/>Meets <em>Artistry.</em></h2>
-        <p>MM Tech Solutions is a modern technology and digital innovation company dedicated to delivering intelligent, scalable, and future-ready solutions for businesses across multiple industries.</p>
-        <p>We believe technology should not only solve problems but also create growth opportunities, improve operational efficiency, and build long-term competitive advantage.</p>
-        <a href="#contact" class="btn-primary">Work with us</a>
-      </div>
-      <div class="about-right">
-        <div class="about-grid">
-          <div class="about-block"><span class="block-num">6</span><span class="block-label">Service Areas</span></div>
-          <div class="about-block"><span class="block-num">9+</span><span class="block-label">Industries Served</span></div>
-          <div class="about-block"><span class="block-num">25+</span><span class="block-label">Years Creative Exp.</span></div>
-          <div class="about-block"><span class="block-num">14+</span><span class="block-label">Years Tech Exp.</span></div>
-        </div>
-        <div class="terminal-box">
-          <div class="terminal-header"><span class="t-dot red"></span><span class="t-dot yellow"></span><span class="t-dot green"></span><span class="t-title">mmtech_solutions.sh</span></div>
-          <div class="terminal-body">
-            <p><span class="t-prompt">$</span> <span class="t-cmd">git clone mmtech/vision</span></p>
-            <p><span class="t-out">✓ Technology + Creativity = Growth</span></p>
-            <p><span class="t-prompt">$</span> <span class="t-cmd">npm run build:solutions</span></p>
-            <p><span class="t-out">✓ IT · AI · Design · Marketing bundled</span></p>
-            <p><span class="t-prompt">$</span> <span class="t-cmd">deploy --client=your-business</span></p>
-            <p><span class="t-out">✓ Future-ready solutions delivered</span></p>
-            <p><span class="t-prompt blink">$</span> <span class="t-cursor">_</span></p>
-          </div>
-        </div>
+<!-- CONTACT -->
+<style>
+.ct{display:flex;flex-wrap:wrap;gap:40px}.ct>*{flex:1 1 380px}
+.f{display:flex;flex-direction:column;gap:16px}
+.f label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--mut)}
+.f input,.f textarea,.f select{min-height:50px;border-radius:12px;border:1px solid var(--ln2);background:var(--s1);color:var(--ink);padding:12px 14px;font:16px Inter,sans-serif}
+.f input:focus,.f textarea:focus,.f select:focus{border-color:var(--g);outline:none}
+.err{color:#FF8A8A;font-size:13px;min-height:1em}
+.off{display:grid;gap:14px}.off .card{padding:22px}
+</style>
+<section data-view="contact" hidden>
+  <div class="w sec">
+    <div class="sh"><h1 style="font-size:clamp(40px,5vw,60px)">Let's talk</h1><p class="mut">Reach out through the form. We'll schedule a short discovery call, then send a tailored proposal.</p></div>
+    <div class="ct">
+      <form class="f" id="form" novalidate>
+        <label>Topic<select id="fTopic"><option>New project</option><option>Job application</option><option>Partnership</option><option>Other</option></select></label>
+        <label>Name<input id="fName" autocomplete="name"><span class="err" id="eName"></span></label>
+        <label>Email<input id="fEmail" type="email" autocomplete="email"><span class="err" id="eEmail"></span></label>
+        <label>Project details<textarea id="fMsg" rows="5"></textarea><span class="err" id="eMsg"></span></label>
+        <label>Attachment (optional)<input id="fFile" type="file" style="padding:12px"></label>
+        <button class="btn bp" type="submit" style="align-self:flex-start">Submit message</button>
+        <div id="fOk" class="card" style="padding:20px;border-color:var(--g)" hidden></div>
+      </form>
+      <div class="off">
+        <div class="card"><div class="k">Lahore, Pakistan</div><p style="margin:8px 0 0">67/5 Usman Block, Garden Town<br>+92 321 9421700</p></div>
+        <div class="card"><div class="k">Stockholm, Sweden</div><p style="margin:8px 0 0">International Tech Office<br>+46 70-779 7095</p></div>
+        <div class="card"><div class="k">Email</div><p style="margin:8px 0 0"><a href="mailto:info@mmtechsolutions.pk">info@mmtechsolutions.pk</a></p></div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- VISION & MISSION -->
-  <section class="vision" id="vision">
-    <div class="container">
-      <div class="section-header center">
-        <span class="section-tag">// 03 — VISION & MISSION</span>
-        <h2>What Drives Us</h2>
-      </div>
-      <div class="vm-grid">
-        <div class="vm-card">
-          <div class="vm-icon">
-            <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="10" stroke="currentColor" stroke-width="1.5"/><circle cx="20" cy="20" r="4" fill="currentColor"/><path d="M20 4v4M20 32v4M4 20h4M32 20h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-          </div>
-          <h3>Our Vision</h3>
-          <p>To become a leading global technology and AI-driven solutions company that empowers businesses through innovation, intelligent automation, digital transformation, and modern creative experiences.</p>
-        </div>
-        <div class="vm-card">
-          <div class="vm-icon">
-            <svg viewBox="0 0 40 40" fill="none"><path d="M20 6l3.09 9.26H32l-7.27 5.27 2.73 8.47L20 24l-7.46 5 2.73-8.47L8 15.26h8.91L20 6z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
-          </div>
-          <h3>Our Mission</h3>
-          <p>To provide high-quality technology, AI, digital marketing, and creative design solutions that help clients achieve sustainable growth, operational excellence, and strong market presence.</p>
-        </div>
-        <div class="vm-card">
-          <div class="vm-icon">
-            <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="6" stroke="currentColor" stroke-width="1.5"/><path d="M20 4v4M20 32v4M4 20h4M32 20h4M8.34 8.34l2.83 2.83M28.83 28.83l2.83 2.83M8.34 31.66l2.83-2.83M28.83 11.17l2.83-2.83" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-          </div>
-          <h3>Our AI Vision</h3>
-          <p>Build practical, scalable, and responsible AI solutions that help organisations automate processes, improve customer engagement, enhance decision-making, and accelerate growth.</p>
-        </div>
-      </div>
+<div class="w" style="padding-bottom:56px" id="ctaBand">
+  <div class="cta">
+    <div style="flex:1 1 420px"><h2>Have a project in mind?</h2><p style="margin:10px 0 0;font-size:18px">See a typical timeline in under a minute, or talk to a founder.</p></div>
+    <div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn dk" href="#estimate">Estimate my project</a><a class="btn bo" href="#contact">Contact us</a></div>
+  </div>
+</div>
+</main>
+
+<style>
+.lb{position:fixed;inset:0;z-index:50;background:rgba(5,8,11,.92);display:grid;place-items:center;padding:16px}
+.lbb{width:min(1000px,100%);display:flex;flex-direction:column;gap:14px}
+.lbr{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ib{width:48px;height:48px;border-radius:50%;border:1px solid var(--ln2);background:var(--s1);color:var(--ink);cursor:pointer;font-size:20px}
+.ib:hover{border-color:var(--g)}
+</style>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-labelledby="lbT" hidden>
+  <div class="lbb">
+    <div class="lbr"><div><h2 id="lbT" style="font-size:26px"></h2><div class="mut" id="lbK" style="font-size:14px"></div></div><button class="ib" id="lbX" type="button" aria-label="Close">×</button></div>
+    <div style="display:flex;align-items:center;gap:12px">
+      <button class="ib" id="lbP" type="button" aria-label="Previous image">‹</button>
+      <div class="slot" id="lbI" style="flex:1;aspect-ratio:16/10;font-size:16px"></div>
+      <button class="ib" id="lbN" type="button" aria-label="Next image">›</button>
     </div>
-  </section>
+    <div class="lbr"><button class="btn bo" id="lbPP" type="button">← Previous project</button><div id="lbD" style="display:flex;gap:8px"></div><button class="btn bo" id="lbNP" type="button">Next project →</button></div>
+  </div>
+</div>
 
-  <!-- FOUNDERS -->
-  <section class="team" id="founders">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag">// 04 — FOUNDERS</span>
-        <h2>The People Behind It</h2>
-      </div>
-      <div class="founders-grid">
+<style>
+.ft{border-top:1px solid var(--ln);padding:44px 0;color:var(--dim);font-size:14px}
+.ft .w{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:28px}
+.ft b{display:block;color:var(--ink);margin-bottom:8px}
+.ft a{color:var(--dim)}.ft a:hover{color:var(--g)}
+</style>
+<footer class="ft">
+  <div class="w">
+    <div><div style="display:flex;align-items:center;gap:4px;margin-bottom:14px"><img src="assets/mm-monogram.png" alt="" style="height:46px;width:auto;display:block"><img src="assets/mm-text.png" alt="MM Tech Solutions" style="height:30px;width:auto;display:block"></div>Smart IT, AI &amp; creative solutions.<br>© MM Tech Solutions. All rights reserved.</div>
+    <div><b>Explore</b><a href="#services">Services</a><br><a href="#work">Work</a><br><a href="#about">About &amp; careers</a></div>
+    <div><b>Contact</b>info@mmtechsolutions.pk<br>+92 321 9421700<br>+46 70-779 7095</div>
+    <div><b>Follow</b>Instagram · LinkedIn · Dribbble · Behance<br><span style="font-size:13px">Profile links to be added</span></div>
+  </div>
+</footer>
 
-        <div class="founder-card">
-          <div class="founder-avatar" style="--hue:280">MH</div>
-          <div class="founder-info">
-            <h4>Muzammil Hameed Qureshi</h4>
-            <span class="team-role">Co-Founder · Creative Director · Brand Strategist</span>
-            <p>Creative industry veteran with 25+ years spanning fashion design, textile innovation, interior design, and brand development. Former Design Director at Shaposh Industry, Director & Dean at Lahore School of Fashion Design, and Chief Editor of Vogue Asia.</p>
-            <ul class="founder-tags">
-              <li>Creative Direction</li><li>Brand Development</li><li>Fashion & Textile</li><li>UI/UX Aesthetics</li>
-            </ul>
-          </div>
-        </div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const S=[
+ {id:'software',n:'01',t:'Software Development',s:'Custom software, enterprise web and mobile apps, business management systems and cloud integrations.',i:['Custom Software','Web & Mobile Apps','ERP & CRM Systems','Cloud Applications'],tab:'Software',kick:'Custom software',head:'Systems that run whole organisations.',est:'web'},
+ {id:'ai',n:'02',t:'AI & Automation Solutions',s:'Generative AI, chatbots, virtual assistants, predictive analytics and workflow automation that improve how you operate.',i:['Generative AI Integration','AI Chatbots & Assistants','Process Automation','Workflow Automation'],tab:'AI & Automation',kick:'AI & automation',head:'Hand the repetitive work to software.',est:'ai'},
+ {id:'marketing',n:'03',t:'Digital Marketing & Brand Growth',s:'Custom campaigns, social media management, SEO and paid advertising.',i:['Social Media Management','Digital Campaigns','SEO & Advertising','Content Strategy'],tab:'Marketing',kick:'Brand growth',head:'Campaigns that move real numbers.',est:'mkt'},
+ {id:'design',n:'04',t:'Graphic & Creative Design',s:'Visual identity, logos, packaging and UI/UX for digital products.',i:['Brand Identity & Logos','UI/UX Design','Print & Digital Media','Packaging Design'],tab:'Design',kick:'Brand & creative',head:'Brands people stop scrolling for.',est:'brand'},
+ {id:'consultancy',n:'05',t:'IT Consultancy & Tech Services',s:'Aligning technology with business strategy through cloud migration, infrastructure audits and architecture consulting.',i:['IT Strategy Consulting','Digital Transformation','Cloud Infrastructure','Software Architecture'],tab:'Consultancy',kick:'IT consultancy',head:'Technology decisions you won\'t regret.',est:'consult'},
+ {id:'industry',n:'06',t:'Creative & Industry Solutions',s:'Fashion and textile support, digital art, product presentations and multimedia content.',i:['Fashion & Textile Support','Digital Art Solutions','Multimedia Content','Product Presentation'],tab:'Industry',kick:'Industry solutions',head:'Specialist work for fashion and creative industries.',est:'brand'}
+];
+const C=[
+ {id:'new-project',t:'Your new project',c:'New project',svc:'software',ph:true,b:'Add a two-line summary: who the client is, what they needed and what you delivered.',m:[['Add','Result 1'],['Add','Result 2'],['Add','Result 3']]},
+ {id:'punjab-health-connect',t:'Punjab Health Connect',c:'Web Development',svc:'software',b:'A secure, scalable and accessible public healthcare portal for patient access and medical connectivity across Punjab, with instant updates, strong data privacy and community wellness tools.',m:[['99.99%','Uptime'],['WCAG 2.1','Accessibility'],['1.2s','Page load speed']]},
+ {id:'vanguard-retail-erp',t:'Vanguard Retail ERP',c:'Software Development',svc:'software',b:'A customised, cloud-native ERP that unifies supply chain, inventory and point-of-sale data for a multinational retail chain.',m:[['+34%','Operational efficiency'],['-28%','Inventory costs'],['12 wks','Delivery time']]},
+ {id:'cognitiveflow-ai',t:'CognitiveFlow AI',c:'AI & Automation',svc:'ai',b:'A conversational AI agent connected to automated ticketing for a high-volume fintech platform.',m:[['-45%','Support ticket volume'],['+92%','First-contact resolution'],['6 wks','Implementation']]},
+ {id:'stratis-brand-velocity',t:'Stratis Brand Velocity',c:'Digital Marketing',svc:'marketing',b:'An omnichannel, data-driven growth campaign using targeted social ads and influencer partnerships.',m:[['3.2x','Return on ad spend'],['+150%','Organic audience growth'],['90 days','Campaign duration']]},
+ {id:'lsfd-showcase',t:'LSFD Showcase',c:'Social Media',svc:'marketing',b:'Aesthetic social campaigns highlighting the Lahore School of Fashion Design\'s creative legacy, combining fashion-focused storytelling with targeted reach and increasing enrollment inquiries and brand awareness.',m:[['+125%','Follower growth'],['8.4%','Engagement rate'],['1.5M+','Campaign reach']]}
+];
+const STEPS=[['01 · Discover & define','Research and workshops to learn your goals, audience and challenges.'],['02 · Concept & strategy','Visual styles, narratives and user flows that set the direction.'],['03 · Design & develop','Layouts, colours and interactions that feel cohesive and memorable.'],['04 · Launch & evolve','We support the launch, then measure, gather feedback and refine.']];
+const OTH=['Service provider only','Focus mainly on visual output','Limited communication and feedback','Rotating staff, inconsistent quality','Deliver only to the initial brief','One-off projects'];
+const MM=['Strategic partner','Creativity blended with understanding','Transparent, collaborative workflow','Dedicated senior team on every project','Deep immersion in your brand','Designed for measurable outcomes'];
+const TEAM=[
+ {n:'Fatema Mahmud',r:'Content Writer',img:'assets/team-fatema.jpg',d:'Drafts engaging marketing copy, drives content strategy, and crafts SEO-optimized brand stories that capture audience interest.'},
+ {n:'Fareeha Kamran',r:'Graphic Designer',img:'assets/team-fareeha.jpg',d:'Designs modern brand identities, develops custom graphics, and creates stunning visual content to enhance overall brand aesthetics.'},
+ {n:'Syed Mehran Adil',r:'HR Manager & Cybersecurity Expert',img:'assets/team-mehran.jpg',d:'Manages human resource operations, secures enterprise systems, and applies certified EC-Council expertise to prevent cyber threats.'},
+ {n:'Syed Ali Muslim',r:'Business Strategy',img:'assets/team-alimuslim.jpg',d:'Formulates business development plans, optimizes operational performance, and drives strategic growth initiatives for our key clients.'},
+ {n:'Syed Azaan Ali Jafri',r:'Social Media Manager',img:'assets/team-azaan.jpg',d:'Coordinates social media campaigns, manages community interaction, and designs viral marketing strategies to boost online presence.'},
+ {n:'Sohail Basil',r:'Media Manager',img:'assets/team-sohail.jpg',d:'Directs visual storytelling, coordinates professional video production, and oversees multimedia content across all digital distribution channels.'},
+ {n:'Hassam Hameed',r:'Software Designer',img:'assets/team-hassam.jpg',d:'Builds responsive web applications, designs intuitive user interfaces, and ensures a seamless user experience across devices.'}
+];
+const FAQ=[['What if I only need one specific service?','You don\'t need a full package. We tailor our approach to your needs and budget, whether that is a brand refresh, a website redesign or UI/UX for a single product.'],['How long does a typical project take?','Branding projects usually take 3-4 weeks. Full website or product design projects typically take 6-8 weeks. The exact timeline is set during discovery.'],['Do you work with clients internationally?','Yes. We work with clients worldwide through remote workshops, video calls and real-time communication tools.'],['Can you handle both design and development?','Yes. Design is our core focus, and we work with trusted developers to deliver responsive code and a smooth handoff from design to development.'],['How do we start a project with your team?','Reach out through the contact form or by email. We schedule a short discovery call, then send a tailored proposal.']];
 
-        <div class="founder-card">
-          <div class="founder-avatar" style="--hue:210">MA</div>
-          <div class="founder-info">
-            <h4>Mansoor Afzal</h4>
-            <span class="team-role">Co-Founder · Technology Lead · Software Architect</span>
-            <p>Software Architect with 14+ years of international experience designing enterprise-grade systems across Sweden, the Middle East, and beyond. Deep expertise in Java/Spring Boot, microservices, cloud, AI and modern DevOps practices.</p>
-            <ul class="founder-tags">
-              <li>Java & Spring Boot</li><li>Microservices</li><li>Cloud & DevOps</li><li>AI Solutions</li>
-            </ul>
-          </div>
-        </div>
+const ini=n=>n.split(' ').filter(w=>w.length>2||w==='Ali').slice(0,2).map(w=>w[0]).join('');
+const svcCard=s=>`<a class="card svc" href="#service-${s.id}"><span class="k">${s.n}</span><h3>${s.t}</h3><p class="mut" style="margin:0;font-size:15px">${s.s}</p></a>`;
+$('svcGrid').innerHTML=$('svcGrid2').innerHTML=S.map(svcCard).join('');
+$('cmpO').innerHTML=OTH.map(x=>`<li><span aria-hidden="true" style="color:var(--dim)">×</span>${x}</li>`).join('');
+$('cmpM').innerHTML=MM.map(x=>`<li><span style="color:var(--g)" aria-hidden="true">✓</span>${x}</li>`).join('');
+$('steps').innerHTML=STEPS.map(s=>`<div><h3>${s[0]}</h3><p class="mut" style="margin:0;font-size:15px">${s[1]}</p></div>`).join('');
+$('team').innerHTML=TEAM.map(t=>`<article><figure>${t.img?`<img src="${t.img}" alt="${t.n}" width="800" height="1000" loading="lazy">`:`<div class="ph0">${ini(t.n)}</div>`}</figure><div class="tx"><b>${t.n}</b><span class="k">${t.r}</span>${t.d?`<p>${t.d}</p>`:''}</div></article>`).join('')
+ +`<div class="tal"><div><i></i><h3>We're searching for talents</h3><p>Join our team of creatives pushing boundaries, experimenting with ideas</p></div><a class="apl" href="#contact" data-topic="Job application"><span></span><em>Apply Now</em></a></div>`;
+$('faqL').innerHTML=FAQ.map((f,i)=>`<details${i?'':' open'}><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
 
-      </div>
-    </div>
-  </section>
+/* hero switcher */
+let tab=0;
+function drawTab(){const s=S[tab];
+ $('tabs').innerHTML=S.slice(0,4).map((x,i)=>`<button class="tab" role="tab" aria-selected="${i===tab}" data-i="${i}">${x.tab}</button>`).join('');
+ $('tk').textContent=s.kick;$('tt').textContent=s.head;$('tb').textContent=s.s;
+ $('tc').innerHTML=s.i.map(x=>`<span>${x}</span>`).join('');$('tl').href='#service-'+s.id;}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b){tab=+b.dataset.i;drawTab();}});
+drawTab();
 
-  <!-- INDUSTRIES -->
-  <section class="work" id="industries">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag">// 05 — INDUSTRIES</span>
-        <h2>Industries We Serve</h2>
-      </div>
-      <div class="industries-grid">
-        <div class="industry-item"><span class="ind-num">01</span><span class="ind-name">Corporate Businesses</span></div>
-        <div class="industry-item"><span class="ind-num">02</span><span class="ind-name">Retail & E-commerce</span></div>
-        <div class="industry-item"><span class="ind-num">03</span><span class="ind-name">Fashion & Textile</span></div>
-        <div class="industry-item"><span class="ind-num">04</span><span class="ind-name">Educational Institutions</span></div>
-        <div class="industry-item"><span class="ind-num">05</span><span class="ind-name">Startups & Entrepreneurs</span></div>
-        <div class="industry-item"><span class="ind-num">06</span><span class="ind-name">Creative & Media</span></div>
-        <div class="industry-item"><span class="ind-num">07</span><span class="ind-name">Industrial & Manufacturing</span></div>
-        <div class="industry-item"><span class="ind-num">08</span><span class="ind-name">Healthcare & Services</span></div>
-        <div class="industry-item"><span class="ind-num">09</span><span class="ind-name">Logistics & Distribution</span></div>
-      </div>
-    </div>
-  </section>
+/* work filter */
+let cat='All';
+function drawWork(){const cats=['All',...new Set(C.map(c=>c.c))];
+ $('flt').innerHTML=cats.map(c=>`<button class="tab" aria-pressed="${c===cat}" style="${c===cat?'background:var(--g);color:var(--gd);border-color:var(--g)':''}" data-c="${c}">${c}</button>`).join('');
+ $('caseGrid').innerHTML=C.filter(c=>cat==='All'||c.c===cat).map(c=>`<a class="card case${c.ph?' ph':''}" href="#case-${c.id}">${c.ph?'<div class="slot" style="aspect-ratio:16/9">Project image</div>':''}<span class="k">${c.c}${c.ph?'<span class="new">New</span>':''}</span><h3>${c.t}</h3><p class="mut" style="margin:0;font-size:15px">${c.b}</p><div class="ms">${c.m.map(m=>`<div><b>${m[0]}</b><span>${m[1]}</span></div>`).join('')}</div></a>`).join('');}
+$('flt').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cat=b.dataset.c;drawWork();}});
+drawWork();
 
-  <!-- WHY US -->
-  <section class="whyus" id="why">
-    <div class="container">
-      <div class="section-header center">
-        <span class="section-tag">// 06 — WHY CHOOSE US</span>
-        <h2>Why MM Tech Solutions</h2>
-      </div>
-      <div class="why-grid">
-        <div class="why-item"><span class="why-check">✓</span><span>Experienced Technology Leadership</span></div>
-        <div class="why-item"><span class="why-check">✓</span><span>AI & Innovation Focused</span></div>
-        <div class="why-item"><span class="why-check">✓</span><span>Client-Centered Approach</span></div>
-        <div class="why-item"><span class="why-check">✓</span><span>Scalable & Future-Ready Solutions</span></div>
-        <div class="why-item"><span class="why-check">✓</span><span>Affordable & Reliable Services</span></div>
-        <div class="why-item"><span class="why-check">✓</span><span>Modern Technology Integration</span></div>
-        <div class="why-item"><span class="why-check">✓</span><span>Multi-Industry Experience</span></div>
-        <div class="why-item"><span class="why-check">✓</span><span>Strong Software Architecture Expertise</span></div>
-        <div class="why-item"><span class="why-check">✓</span><span>Agile Development & Delivery</span></div>
-      </div>
-    </div>
-  </section>
+/* design gallery */
+const GT=['Branding','UI/UX','Print','Packaging','Social'];
+const G=Array.from({length:10},(_,i)=>({t:'Design project '+(i+1),k:GT[i%GT.length],n:3+(i%3)}));
+let gcat='All',gi=0,gimg=0;
+function drawGal(){
+ $('gflt').innerHTML=['All',...GT].map(c=>`<button class="tab" aria-pressed="${c===gcat}" style="${c===gcat?'background:var(--g);color:var(--gd);border-color:var(--g)':''}" data-g="${c}">${c}</button>`).join('');
+ $('galGrid').innerHTML=G.map((g,i)=>({g,i})).filter(o=>gcat==='All'||o.g.k===gcat).map(o=>`<button class="gi" type="button" data-gi="${o.i}"><div class="slot">${o.g.k} image</div><b>${o.g.t}</b><span>${o.g.k} · Add client name</span></button>`).join('');}
+$('gflt').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b){gcat=b.dataset.g;drawGal();}});
+$('galGrid').addEventListener('click',e=>{const b=e.target.closest('[data-gi]');if(b)openLb(+b.dataset.gi);});
+$('nC').textContent=C.length;$('nG').textContent=G.length;
+drawGal();
+function drawLb(){const g=G[gi];$('lbT').textContent=g.t;$('lbK').textContent=g.k+' · Add client name';
+ $('lbI').textContent=g.k+' image '+(gimg+1)+' of '+g.n;
+ $('lbD').innerHTML=Array.from({length:g.n},(_,j)=>`<button type="button" aria-label="Image ${j+1}" data-im="${j}" style="width:12px;height:12px;min-height:0;padding:0;border-radius:50%;border:0;cursor:pointer;background:${j===gimg?'var(--g)':'var(--ln2)'}"></button>`).join('');}
+function openLb(i){gi=i;gimg=0;drawLb();$('lb').hidden=false;$('lbX').focus();}
+function closeLb(){$('lb').hidden=true;}
+function stepImg(d){const n=G[gi].n;gimg=(gimg+d+n)%n;drawLb();}
+$('lbX').addEventListener('click',closeLb);
+$('lbP').addEventListener('click',()=>stepImg(-1));$('lbN').addEventListener('click',()=>stepImg(1));
+$('lbD').addEventListener('click',e=>{const b=e.target.closest('[data-im]');if(b){gimg=+b.dataset.im;drawLb();}});
+$('lbPP').addEventListener('click',()=>{gi=(gi-1+G.length)%G.length;gimg=0;drawLb();});
+$('lbNP').addEventListener('click',()=>{gi=(gi+1)%G.length;gimg=0;drawLb();});
+$('lb').addEventListener('click',e=>{if(e.target===$('lb'))closeLb();});
+document.addEventListener('keydown',e=>{if($('lb').hidden)return;if(e.key==='Escape')closeLb();if(e.key==='ArrowRight')stepImg(1);if(e.key==='ArrowLeft')stepImg(-1);});
+function setWT(t){document.querySelectorAll('[data-wp]').forEach(d=>d.hidden=d.dataset.wp!==t);
+ document.querySelectorAll('[data-wt]').forEach(a=>{if(a.dataset.wt===t)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});}
 
-  <!-- CONTACT -->
-  <section class="contact" id="contact">
-    <div class="container contact-inner">
-      <div class="contact-left">
-        <span class="section-tag">// 07 — CONTACT</span>
-        <h2>Let's build something<br/><em>remarkable.</em></h2>
-        <p>Have a project in mind? We'd love to hear about it. Drop us a message and we'll get back within 24 hours.</p>
-        <div class="contact-details">
-          <div class="contact-item"><span class="ci-label">EMAIL</span><a href="mailto:info@mmtechsolutions.com">info@mmtechsolutions.com</a></div>
-          <div class="contact-item"><span class="ci-label">WEBSITE</span><span>mmtechsolutions.com</span></div>
-          <div class="contact-item"><span class="ci-label">AVAILABILITY</span><span class="available"><span class="dot-green"></span> Open to new projects</span></div>
-        </div>
-      </div>
-      <div class="contact-right">
-        <form class="contact-form" id="contactForm">
-          <div class="form-group">
-            <label for="name">Your Name</label>
-            <input type="text" id="name" placeholder="John Smith" required />
-          </div>
-          <div class="form-group">
-            <label for="email">Email</label>
-            <input type="email" id="email" placeholder="john@company.com" required />
-          </div>
-          <div class="form-group">
-            <label for="service">Service</label>
-            <select id="service">
-              <option value="">Select a service...</option>
-              <option>Software Development</option>
-              <option>AI & Automation Solutions</option>
-              <option>Digital & Social Media Marketing</option>
-              <option>Graphic & Creative Design</option>
-              <option>IT Consultancy & Technology</option>
-              <option>Creative & Industry Solutions</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="message">Message</label>
-            <textarea id="message" rows="4" placeholder="Tell us about your project..."></textarea>
-          </div>
-          <button type="submit" class="btn-primary full-w">Send Message →</button>
-        </form>
-      </div>
-    </div>
-  </section>
+/* estimator */
+const ES=[['brand','Branding'],['web','Website'],['product','Product / app'],['ai','AI & automation'],['mkt','Marketing'],['consult','IT consultancy']];
+const ET={brand:['3-4 weeks','Typical for a branding project. The exact timeline is set during discovery.'],web:['6-8 weeks','Typical for a full website project. The exact timeline is set during discovery.'],product:['6-8 weeks','Typical for product design. Development scope is agreed during discovery.'],ai:['Set in discovery','AI work depends on your data and tools, so we scope it on the first call.'],mkt:['Set in discovery','Campaign length depends on your goals and channels.'],consult:['Set in discovery','Consultancy is scoped to the systems we review.']};
+const EK=[['new','Something new'],['redo','A redesign / upgrade'],['help','Ongoing support']];
+const est={s:'web',t:'new'};
+function opt(el,list,key){$(el).innerHTML=list.map(o=>`<button type="button" aria-pressed="${est[key]===o[0]}" data-k="${key}" data-v="${o[0]}">${o[1]}</button>`).join('');}
+function drawEst(){opt('eS',ES,'s');opt('eT',EK,'t');
+ const t=ET[est.s];$('eTime').textContent=t[0];$('eNote').textContent=t[1];
+ const lbl=(l,k)=>l.find(o=>o[0]===est[k])[1];
+ $('eBrief').textContent=`${lbl(EK,'t')}: ${lbl(ES,'s')}. Typical timeline: ${t[0]}. Next step: a short discovery call, then a tailored proposal.`;}
+$('app').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){est[b.dataset.k]=b.dataset.v;drawEst();}});
+drawEst();
+$('eCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('eBrief').textContent);$('eCopy').textContent='Copied';}catch(_){$('eCopy').textContent='Copy not allowed here';}setTimeout(()=>$('eCopy').textContent='Copy brief',1800);});
+$('eSend').addEventListener('click',()=>{$('fMsg').value=$('eBrief').textContent;$('fTopic').value='New project';});
+document.querySelectorAll('[data-topic]').forEach(a=>a.addEventListener('click',()=>{$('fTopic').value=a.dataset.topic;}));
 
-  <!-- FOOTER -->
-  <footer class="footer">
-    <div class="container footer-inner">
-      <div class="footer-left">
-        <a href="#" class="logo">MM TECH<span> SOLUTIONS</span></a>
-        <p>Bridging the Gap Between<br/>Innovation and Artistry.</p>
-      </div>
-      <div class="footer-links">
-        <div class="fl-col">
-          <span class="fl-title">Services</span>
-          <a href="#services">Software Development</a>
-          <a href="#services">AI & Automation</a>
-          <a href="#services">Digital Marketing</a>
-          <a href="#services">Creative Design</a>
-          <a href="#services">IT Consultancy</a>
-        </div>
-        <div class="fl-col">
-          <span class="fl-title">Company</span>
-          <a href="#about">About Us</a>
-          <a href="#vision">Vision & Mission</a>
-          <a href="#founders">Founders</a>
-          <a href="#industries">Industries</a>
-          <a href="#contact">Contact</a>
-        </div>
-        <div class="fl-col">
-          <span class="fl-title">Connect</span>
-          <a href="#">LinkedIn</a>
-          <a href="#">Instagram</a>
-          <a href="#">Facebook</a>
-        </div>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span>© 2025 MM Tech Solutions. All rights reserved.</span>
-      <span>Smart IT, AI & Creative Solutions</span>
-    </div>
-  </footer>
+/* contact form */
+$('form').addEventListener('submit',e=>{e.preventDefault();
+ const n=$('fName').value.trim(),m=$('fEmail').value.trim(),x=$('fMsg').value.trim();
+ $('eName').textContent=n?'':'Please enter your name.';
+ $('eEmail').textContent=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)?'':'Please enter a valid email.';
+ $('eMsg').textContent=x.length>9?'':'Tell us a little more (at least 10 characters).';
+ if(!n||$('eEmail').textContent||$('eMsg').textContent)return;
+ const ok=$('fOk');ok.hidden=false;ok.textContent='';
+ const h=document.createElement('b');h.textContent=`Thanks, ${n}. Your message is ready.`;ok.append(h);
+ const p=document.createElement('p');p.className='mut';p.style.margin='6px 0 0';p.textContent='This is a demo, so nothing was sent. On the live site this will go to info@mmtechsolutions.pk and you\'ll hear back after a short discovery call is scheduled.';ok.append(p);});
 
-  <script src="js/main.js"></script>
+/* router */
+const views=[...document.querySelectorAll('[data-view]')];
+function show(v){views.forEach(s=>s.hidden=s.dataset.view!==v);}
+function route(){let h=location.hash.slice(1)||'home';
+ $('links').classList.remove('open');$('mb').setAttribute('aria-expanded','false');
+ if(h.startsWith('service-')){const s=S.find(x=>'service-'+x.id===h);if(s){show('service');
+   $('sdN').textContent='Service '+s.n;$('sdT').textContent=s.t;$('sdB').textContent=s.s;
+   $('sdI').innerHTML=s.i.map(x=>`<div><span style="color:var(--g)" aria-hidden="true">✓</span>${x}</div>`).join('');
+   const rel=C.filter(c=>c.svc===s.id);
+   $('sdW').innerHTML=rel.length?`<div class="k" style="color:var(--dim);margin-bottom:12px">Related work</div>`+rel.map(c=>`<a class="card case" style="margin-bottom:12px" href="#case-${c.id}"><h3 style="font-size:20px">${c.t}</h3><span class="mut" style="font-size:14px">${c.m.map(m=>m[0]+' '+m[1].toLowerCase()).join(' · ')}</span></a>`).join(''):'';
+   $('sdE').onclick=()=>{est.s=s.est;drawEst();};
+  }else{h='home';show('home');}}
+ else if(h.startsWith('case-')){const i=C.findIndex(x=>'case-'+x.id===h);if(i>-1){const c=C[i];show('case');
+   $('cdC').textContent=c.c;$('cdT').textContent=c.t;$('cdB').textContent=c.b;
+   $('cdM').innerHTML=c.m.map(m=>`<div><b>${m[0]}</b><span>${m[1]}</span></div>`).join('');
+   $('cdN').href='#case-'+C[(i+1)%C.length].id;
+   $('cdX').innerHTML=c.ph?`<div class="slot" style="aspect-ratio:21/9;margin-bottom:14px">Main project image</div><div class="tpl"><div class="card ph"><h3>Client</h3><p class="mut" style="margin:0;font-size:15px">Add client name, or mark as confidential.</p></div><div class="card ph"><h3>The challenge</h3><p class="mut" style="margin:0;font-size:15px">Add the problem the client came to you with.</p></div><div class="card ph"><h3>What we did</h3><p class="mut" style="margin:0;font-size:15px">Add your approach and what you delivered.</p></div><div class="card ph"><h3>Tools &amp; tech</h3><p class="mut" style="margin:0;font-size:15px">Add the stack, tools or platforms used.</p></div></div><div class="gal" style="margin-top:14px"><div class="slot" style="aspect-ratio:4/3">Screenshot 1</div><div class="slot" style="aspect-ratio:4/3">Screenshot 2</div><div class="slot" style="aspect-ratio:4/3">Screenshot 3</div></div>`:'';}else{h='home';show('home');}}
+ else if(h==='work-gallery'||h==='work-progress'){show('work');setWT(h==='work-gallery'?'gallery':'progress');}
+ else{if(!views.some(s=>s.dataset.view===h))h='home';show(h);if(h==='work')setWT('cases');}
+ $('ctaBand').hidden=h==='estimate'||h==='contact';
+ const top=h.split('-')[0]==='service'?'services':h.split('-')[0]==='case'?'work':h;
+ document.querySelectorAll('.links a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+top));
+ window.scrollTo(0,0);}
+addEventListener('hashchange',route);route();
+$('mb').addEventListener('click',()=>{const o=$('links').classList.toggle('open');$('mb').setAttribute('aria-expanded',o);});
+}
+</script>
 </body>
 </html>
